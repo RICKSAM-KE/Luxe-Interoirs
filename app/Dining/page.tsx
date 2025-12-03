@@ -1,0 +1,170 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ProductCard } from "@/components/ui/ProductCard";
+import { Utensils, Users, Sparkles } from "lucide-react";
+
+// Dining-specific products
+const diningProducts = [
+    {
+        id: 101,
+        name: "Modern Dining Table",
+        price: 1299,
+        category: "Dining Furniture",
+        image: "/images/hero.png",
+    },
+    {
+        id: 102,
+        name: "Elegant Dining Chairs Set",
+        price: 899,
+        category: "Dining Furniture",
+        image: "/images/dining-chairs.png",
+    },
+    {
+        id: 103,
+        name: "Crystal Chandelier",
+        price: 549,
+        category: "Lighting",
+        image: "/images/chandelier.png",
+    },
+    {
+        id: 104,
+        name: "Ceramic Dinnerware Set",
+        price: 189,
+        category: "Tableware",
+        image: "/images/dinnerware.png",
+    },
+];
+
+const features = [
+    {
+        icon: Utensils,
+        title: "Elegant Dining Sets",
+        description: "Curated collections that bring sophistication to every meal",
+    },
+    {
+        icon: Users,
+        title: "Family Gatherings",
+        description: "Create memorable moments with furniture built for togetherness",
+    },
+    {
+        icon: Sparkles,
+        title: "Premium Quality",
+        description: "Handcrafted pieces designed to last generations",
+    },
+];
+
+export default function DiningPage() {
+    return (
+        <div className="min-h-screen">
+            {/* Hero Section */}
+            <section className="relative h-[70vh] w-full overflow-hidden bg-stone-900">
+                <Image
+                    src="/images/kitchen.png"
+                    alt="Elegant Dining Room"
+                    fill
+                    className="object-cover opacity-85"
+                    priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-900/70 to-transparent" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="container px-4 md:px-6">
+                        <div className="max-w-2xl space-y-6 text-center mx-auto">
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.8, delay: 0.2 }}
+                                className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl font-serif"
+                            >
+                                Dining in Style
+                            </motion.h1>
+                            <motion.p
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.8, delay: 0.4 }}
+                                className="mx-auto max-w-[700px] text-lg text-stone-200 md:text-xl"
+                            >
+                                Transform your dining space into an elegant gathering place where every meal becomes a celebration.
+                            </motion.p>
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.8, delay: 0.6 }}
+                                className="flex justify-center gap-4"
+                            >
+                                <Button size="lg" className="bg-white text-stone-900 hover:bg-stone-100">
+                                    Shop Dining Collection
+                                </Button>
+                                <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10 hover:text-white">
+                                    View Inspiration
+                                </Button>
+                            </motion.div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Features Section */}
+            <section className="py-16 md:py-24 bg-stone-50">
+                <div className="container px-4 md:px-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {features.map((feature, index) => (
+                            <motion.div
+                                key={feature.title}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                className="flex flex-col items-center text-center space-y-4 p-6 rounded-lg bg-white shadow-sm hover:shadow-md transition-shadow"
+                            >
+                                <div className="p-3 rounded-full bg-stone-900 text-white">
+                                    <feature.icon className="h-6 w-6" />
+                                </div>
+                                <h3 className="text-xl font-semibold text-stone-900">{feature.title}</h3>
+                                <p className="text-stone-600">{feature.description}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Products Section */}
+            <section className="py-16 md:py-24">
+                <div className="container px-4 md:px-6">
+                    <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+                        <h2 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl font-serif">
+                            Dining Collection
+                        </h2>
+                        <p className="max-w-[700px] text-stone-500 md:text-xl/relaxed">
+                            Discover our handpicked selection of dining furniture and accessories designed to elevate your dining experience.
+                        </p>
+                    </div>
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        {diningProducts.map((product) => (
+                            <ProductCard key={product.id} product={product} />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Call to Action Section */}
+            <section className="py-16 md:py-24 bg-stone-900 text-white">
+                <div className="container px-4 md:px-6">
+                    <div className="flex flex-col items-center justify-center space-y-6 text-center">
+                        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-serif">
+                            Need Design Assistance?
+                        </h2>
+                        <p className="max-w-[600px] text-stone-300 md:text-lg">
+                            Our expert interior designers are here to help you create the perfect dining space tailored to your style and needs.
+                        </p>
+                        <Button size="lg" className="bg-white text-stone-900 hover:bg-stone-100">
+                            Schedule a Consultation
+                        </Button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
+}
